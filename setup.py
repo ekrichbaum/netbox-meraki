@@ -1,6 +1,6 @@
 from setuptools import find_packages, setup
 
-from netbox_netcloud.version import VERSION
+from netbox_meraki.version import VERSION
 
 setup(
     name="netbox-meraki",
