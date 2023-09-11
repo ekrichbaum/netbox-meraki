@@ -21,7 +21,7 @@ def get_merakidata(account: str, api_key: str):
         if acc.name == account:
             device_account = acc.id
 
-    url = 'https://api.meraki.com/api/v1/organizations/%s/devices' % device_account
+    url = 'https://api.meraki.com/api/v1/organizations/%s/devices/statuses' % device_account
     # Get routers from list of accounts
     req = requests.get(url, headers=headers)
 
@@ -29,6 +29,11 @@ def get_merakidata(account: str, api_key: str):
     data = json.loads(req.text, object_hook=lambda d: Namespace(**d))
 
     for device in data:
+        #
+        # copy some fields to more netboxy fields
+        device.device_type = device.model
+        # this will make tables, etc. more standard later
+        #
         try:
             d = Device.objects.get(serial=device.serial)
             device.devicematch="Device exists"
@@ -41,5 +46,4 @@ def get_merakidata(account: str, api_key: str):
             device.deviceurl=""
 
     retval.devices = data
-
     return retval

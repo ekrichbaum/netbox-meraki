@@ -13,9 +13,11 @@
             {% for device in meraki.devices %}
             <tr>
                 <td>{{ device.name }}</td>
-                <td>{{ device.model }}</td>
+                <td>{{ device.device_type }}</td>
                 <td>{{ device.serial }}</td>
+                <td>{{ device.publicIp }}</td>
                 <td>{{ device.lanIp }}</td>
+                <td><span class="badge bg-{{ device.status|meraki_devicestatus_color }}">{{ device.status }}</span></td>
                 <td>
                         {% if device.devicematch == "Device exists" %}
                                 <a href ="{{ device.deviceurl }}">
