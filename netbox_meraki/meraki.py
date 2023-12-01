@@ -53,5 +53,9 @@ def get_merakidata(account: str, api_key: str):
                 except Device.MultipleObjectsReturned:
                     device.devicematch="Duplicate netbox serials"
                     device.deviceurl=""
-        retval.devices = data
+        if hasattr(data, "errors"):
+            retval.devices = []
+        else:
+            retval.devices = data
+
     return retval
