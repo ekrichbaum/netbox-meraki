@@ -1,5 +1,5 @@
 try:
-    from extras.plugins import PluginConfig
+    from netbox.plugins import PluginConfig
 except ImportError:
     # Dummy so install of wheel works without Netbox.
     class PluginConfig:
@@ -38,6 +38,5 @@ class NetboxMerakiConfig(PluginConfig):
 
     # Caching config
     caching_config = {}
-
 
 config = NetboxMerakiConfig  # pylint: disable=invalid-name
