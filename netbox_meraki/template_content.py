@@ -1,9 +1,7 @@
 import re
 
 from netbox.plugins import PluginTemplateExtension  # pylint: disable=import-error
-
 from . import meraki
-
 
 class MerakiStatus(PluginTemplateExtension):
     def __init__(self, context):
@@ -29,7 +27,7 @@ class MerakiStatus(PluginTemplateExtension):
         return self.render("tenant_meraki_box.html", extra_context=extra_context)
 
 class MerakiStatusTenant(MerakiStatus):
-    model = "tenancy.tenant"
+    model = ("tenancy.tenant", )
 
 template_extensions = [  # pylint: disable=invalid-name
     MerakiStatusTenant,
